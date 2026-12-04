@@ -46,9 +46,10 @@ resource "aws_instance" "dev_portfolio_db_instance" {
   vpc_security_group_ids = [aws_security_group.database.id]
 
   user_data = templatefile("${path.module}/scripts/db_setup.sh", {
-    aws_region   = var.aws_region
-    account_id   = local.account_id
-    ecr_base_url = local.ecr_base_url
+    aws_region          = var.aws_region
+    account_id          = local.account_id
+    ecr_base_url        = local.ecr_base_url
+    scripts_bucket_name = aws_s3_bucket.scripts_bucket.bucket
   })
 
   tags = {
