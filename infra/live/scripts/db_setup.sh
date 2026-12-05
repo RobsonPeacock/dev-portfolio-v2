@@ -89,3 +89,9 @@ cd /home/ubuntu
 docker compose up -d db
 
 echo "DB Started"
+
+sudo aws s3 cp \
+  "s3://${scripts_bucket_name}/setup_backup_cron.sh" \
+  /opt/portfolio/scripts/setup_backup_cron.sh
+
+sudo bash /opt/portfolio/scripts/setup_backup_cron.sh "${scripts_bucket_name}"
